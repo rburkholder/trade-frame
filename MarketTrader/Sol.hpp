@@ -28,7 +28,7 @@
 
 #include <sol/state.hpp>
 
-#include "FileNotify.hpp"
+#include <ou/anomalon/FileNotify.hpp>
 
 // TODO: convert to CRTP?
 // TODO: need to handle multiple scripts

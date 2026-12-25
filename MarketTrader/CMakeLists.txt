@@ -17,7 +17,7 @@ set(BOOST_USE_STATIC_RUNTIME OFF)
 #set(Boost_DETAILED_FAILURE_MSG ON)
 #set(BOOST_INCLUDEDIR "/usr/local/include/boost")
 
-find_package(Boost ${TF_BOOST_VERSION} CONFIG REQUIRED COMPONENTS date_time program_options thread filesystem serialization regex log log_setup json)
+find_package(Boost ${TF_BOOST_VERSION} CONFIG REQUIRED COMPONENTS date_time program_options thread filesystem serialization regex log log_setup json url)
 
 #message("boost lib: ${Boost_LIBRARIES}")
 
@@ -27,7 +27,7 @@ set(
     Config.hpp
     DataEngine.hpp
     ExecEngine.hpp
-    FileNotify.hpp
+    #FileNotify.hpp
     InstrumentEngine.hpp
     LuaMarketTie.hpp
     Sol.hpp
@@ -39,7 +39,7 @@ set(
     Config.cpp
     DataEngine.cpp
     ExecEngine.cpp
-    FileNotify.cpp
+    #FileNotify.cpp
     InstrumentEngine.cpp
     LuaMarketTie.cpp
     Sol.cpp
@@ -93,6 +93,7 @@ target_link_libraries(
       TFIndicators
       TFTimeSeries
       libou_telegram.a
+      libou_anomalon.a
       luajit-5.1
       fmt.a
       dl
