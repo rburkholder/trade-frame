@@ -79,10 +79,12 @@ FileNotify::FileNotify()
         }
         else {
           if ( 0 == result ) {
+            // check result, is it deterministic on time out?  if so, conditional logging
             //BOOST_LOG_TRIVIAL(info) << "select time out " << result;  // probably not an error, just start loop again
           }
           else {
             if ( FD_ISSET ( m_fdINotify, &rfds ) ) {
+              // can buffer size be pre-determined?
               const int length = read( m_fdINotify, bufINotify, c_size_inotify_buffer );
               if ( 0 > length ) {
                 if ( EINTR == errno ) {
@@ -103,7 +105,11 @@ FileNotify::FileNotify()
                     inotify_event *event;
                     event = (inotify_event*) &bufINotify[ ix ];
 
-                    BOOST_LOG_TRIVIAL(trace) << "fn event mask: " << fmt::format( "{:#x}", event->mask );
+                    BOOST_LOG_TRIVIAL(trace)
+                      << "fn event mask: "
+                      << fmt::format( "{:#x}", event->mask )
+                      << ", cookie=" << event->cookie
+                      ;
 
                     EType type( EType::unknown_ );
 
@@ -143,7 +149,6 @@ FileNotify::FileNotify()
                   }
                 }
               }
-
             }
             else {
               BOOST_LOG_TRIVIAL(warning) << "fn select has nothing set";
@@ -151,9 +156,7 @@ FileNotify::FileNotify()
           }
         }
       } // while
-
     } );
-
 }
 
 FileNotify::~FileNotify() {
@@ -173,7 +176,7 @@ void FileNotify::AddWatch( const std::string& sPath, fNotify_t&& fNotify ) {
       iterPathWatch = result.first;
     }
 
-    int wdFile  = inotify_add_watch(
+    wdFile_t wdFile  = inotify_add_watch(
       m_fdINotify,
       sPath.c_str(),
       IN_MODIFY | IN_CREATE | IN_DELETE | IN_MOVE
@@ -202,7 +205,7 @@ void FileNotify::DelWatch( const std::string& sPath ) {
   assert( 0 < sPath.size() );
   mapPathWatch_t::iterator iterPathWatch = m_mapPathWatch.find( sPath );
   assert( m_mapPathWatch.end() != iterPathWatch );
-  int wdFile = iterPathWatch->second;
+  wdFile_t wdFile = iterPathWatch->second;
   m_mapPathWatch.erase( iterPathWatch );
   assert( 0 < wdFile );
 

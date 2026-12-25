@@ -20,6 +20,8 @@
  * Based on:Apparition
  */
 
+// refactor this:  place into sol/lua library
+
 #pragma once
 
 #include <map>
@@ -45,12 +47,15 @@ public:
 protected:
 private:
 
+  // wd: watch descriptor
+  typedef int wdFile_t;
+
   int m_fdINotify;
 
-  using mapPathWatch_t = std::unordered_map<std::string, int>;
+  using mapPathWatch_t = std::unordered_map<std::string, wdFile_t>;
   mapPathWatch_t m_mapPathWatch;
 
-  using mapWatchNotify_t = std::map<int, fNotify_t>;
+  using mapWatchNotify_t = std::map<wdFile_t, fNotify_t>;
   mapWatchNotify_t m_mapWatchNotify;
 
   bool m_bActive;
