@@ -51,7 +51,7 @@ FileNotify::FileNotify()
 
   m_fdINotify = inotify_init();
   if ( 0 > m_fdINotify ) {
-    m_fdINotify = 0;
+    //m_fdINotify = 0;
     throw std::runtime_error( "fn inotify_init error " + boost::lexical_cast<std::string>( m_fdINotify ) );
   }
 
